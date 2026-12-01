@@ -17,6 +17,7 @@ const col = ex.coleccion ? await getEntry('colecciones', ex.coleccion) : undefin
 <div class:list={['meta', { compact }]}>
 	<span class:list={['tag', 'origin', `o-${ex.procedencia}`]} title={ORIGINS[ex.procedencia].descripcion}>
 		{ex.procedencia === 'clase' && <Icon name="book" size={13} />}
+		{ex.procedencia === 'repaso' && <Icon name="target" size={13} />}
 		{ORIGINS[ex.procedencia].label}
 	</span>
 	<span class="tag level" title={d.descripcion}>
@@ -66,6 +67,15 @@ const col = ex.coleccion ? await getEntry('colecciones', ex.coleccion) : undefin
 		background: var(--badge-class);
 		color: var(--badge-class-ink);
 		border-color: transparent;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		font-size: 0.74rem;
+		font-weight: 750;
+	}
+	.o-repaso {
+		background: var(--q-x-soft);
+		color: var(--q-x-text);
+		border-color: var(--q-x-text);
 		text-transform: uppercase;
 		letter-spacing: 0.06em;
 		font-size: 0.74rem;

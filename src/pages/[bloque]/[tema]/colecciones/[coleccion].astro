@@ -43,6 +43,7 @@ const total = groups.reduce((n, g) => n + 1 + g.variants.length, 0);
 const fecha = col.data.fecha ? new Date(col.data.fecha).toLocaleDateString('ca-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
 const LEVEL = ['Més fàcil', 'Un pas més', 'Repte'];
 const exam = col.data.tipo === 'examen';
+const repaso = col.data.tipo === 'repaso';
 const base = col.data.basada_en ? await getEntry('colecciones', col.data.basada_en) : undefined;
 const siblings = exam ? (await getCollections(topic.id)).filter((c) => c.data.tipo === 'examen') : [];
 ---
@@ -63,7 +64,9 @@ const siblings = exam ? (await getCollections(topic.id)).filter((c) => c.data.ti
 					<Icon name="clock" size={14} /> Examen de pràctica{col.data.minutos && ` · ${col.data.minutos} min`}
 				</p>
 			) : (
-				<p class="eyebrow"><Icon name="layers" size={14} /> Exercicis de classe{fecha && ` · ${fecha}`}</p>
+				<p class="eyebrow">
+					<Icon name={repaso ? 'target' : 'layers'} size={14} /> {repaso ? 'Repàs d’examen' : 'Exercicis de classe'}{fecha && ` · ${fecha}`}
+				</p>
 			)
 		}
 		<h1>{col.data.titulo}</h1>
@@ -81,9 +84,9 @@ const siblings = exam ? (await getCollections(topic.id)).filter((c) => c.data.ti
 				</p>
 			) : (
 				<p class="muted count">
-					{groups.length} {groups.length === 1 ? 'exercici' : 'exercicis'} en l’ordre dels teus apunts
+					{groups.length} {groups.length === 1 ? 'exercici' : 'exercicis'} en l’ordre {repaso ? 'del full de repàs' : 'dels teus apunts'}
 					{total > groups.length && <> i {total - groups.length} {total - groups.length === 1 ? 'variant' : 'variants'} de pràctica addicional</>}
-					. Intenta cadascun sense mirar la solució: després tens la resolució explicada i els errors que apareixien als apunts.
+					. Intenta cadascun sense mirar la solució: després tens la resolució explicada{repaso ? ' i els errors més habituals' : ' i els errors que apareixien als apunts'}.
 				</p>
 			)
 		}

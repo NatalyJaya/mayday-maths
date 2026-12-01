@@ -24,6 +24,13 @@ const inspired = (await Promise.all(ex.inspirado_en.map((id) => getEntry('fuente
 			)
 		}
 		{
+			ex.procedencia === 'repaso' && (
+				<p>
+					<strong>Repàs d’examen.</strong> {ex.referencia && <>Al full de repàs: {ex.referencia}. </>}{ex.nota_fuente ?? 'Problema del full de repàs per a l’examen.'}
+				</p>
+			)
+		}
+		{
 			ex.procedencia === 'externo' && src && (
 				<p>
 					<strong>Adaptat de:</strong>{' '}

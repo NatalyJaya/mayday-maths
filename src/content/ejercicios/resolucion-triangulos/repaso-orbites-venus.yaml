@@ -1,0 +1,138 @@
+titulo: 'Problema 3: les òrbites de la Terra i Venus'
+tema: resolucion-triangulos
+orden: 203
+procedencia: repaso
+fuente: repaso-examen-trigonometria
+referencia: Problema 3
+nota_fuente: 'Les distàncies es donen en milions de km per poder-les escriure còmodament: $15\cdot 10^7\un{km} = 150$ milions de km.'
+coleccion: repaso-examen-trigonometria
+dificultad: examen
+habilidades: [planteamiento, geometria, metodo, modelizacion]
+resumen: Triangle Sol–Terra–Venus. Amb l’angle a la Terra hi ha dues posicions possibles; amb l’angle recte al Sol, Pitàgores.
+enunciado: |
+  Suposem que les òrbites de la Terra i de Venus al voltant del Sol són circumferències de radis respectius $15\cdot 10^7\un{km}$ i $10{,}9\cdot 10^7\un{km}$.
+
+  a) A quina distància es troba Venus de la Terra quan l’angle d’observació Sol – Terra – Venus és de $20^\circ$?
+
+  b) A quina distància es trobaran la Terra i Venus quan l’angle Terra – Sol – Venus sigui de $90^\circ$?
+figura:
+  tipo: geometria
+  titulo: 'Apartat a): unitats de 10⁷ km. La visual des de la Terra talla l’òrbita de Venus en dos punts.'
+  puntos:
+    - { id: S, etiqueta: Sol, x: 0, y: 0, lado: so }
+    - { id: T, etiqueta: Terra, x: 15, y: 0, lado: se }
+    - { id: V1, etiqueta: 'V₁', x: 10.792, y: 1.532, lado: n }
+    - { id: V2, etiqueta: 'V₂', x: -7.283, y: 8.110, lado: n }
+  segmentos:
+    - { de: S, a: T, etiqueta: '15', lado: derecha }
+    - { de: S, a: V1, etiqueta: '10,9', color: y, lado: derecha }
+    - { de: S, a: V2, etiqueta: '10,9', color: y, discontinuo: true }
+    - { de: T, a: V1, etiqueta: 'd = ?', color: g }
+    - { de: V1, a: V2, color: g, discontinuo: true }
+  angulos:
+    - { vertice: T, desde: V1, hasta: S, etiqueta: '20°', radio: 40 }
+datos:
+  - { simbolo: 'ST', valor: '15\cdot 10^7\un{km}', significado: 'radi de l’òrbita de la Terra' }
+  - { simbolo: 'SV', valor: '10{,}9\cdot 10^7\un{km}', significado: 'radi de l’òrbita de Venus' }
+  - { simbolo: '\widehat{T}', valor: '20^\circ', significado: 'angle Sol – Terra – Venus (apartat a)' }
+  - { simbolo: '\widehat{S}', valor: '90^\circ', significado: 'angle Terra – Sol – Venus (apartat b)' }
+incognitas:
+  - 'a) La distància Terra – Venus $d = TV$ quan $\widehat{T} = 20^\circ$.'
+  - 'b) La distància Terra – Venus quan $\widehat{S} = 90^\circ$.'
+interpretacion: |
+  El triangle és sempre **Sol – Terra – Venus**. Dos costats són fixos (els radis de les òrbites): $ST = 15$ i $SV = 10{,}9$ (en $10^7\un{km}$). El que canvia és on és l’angle conegut.
+
+  - «Angle Sol – Terra – Venus» vol dir l’angle **amb vèrtex a la Terra** (la lletra del mig). Coneixem dos costats i un angle que **no** és el comprès entre ells: és el **cas ambigu**. La visual des de la Terra pot tallar l’òrbita de Venus en dos punts, $V_1$ (més a prop) i $V_2$ (a l’altra banda del Sol).
+  - «Angle Terra – Sol – Venus» té el vèrtex al **Sol**, entre els dos radis. Si és recte, $TV$ és la hipotenusa.
+visual:
+  - titulo: 'Apartat a): el cas ambigu'
+    texto: 'Des de la Terra mirem a $20^\circ$ del Sol. La recta de la visual talla la circumferència de radi 10,9 en dos punts: les dues posicions possibles de Venus. Al dibuix de l’enunciat, Venus és a $V_1$.'
+  - titulo: 'Apartat b): angle recte al Sol'
+    texto: 'Els dos radis formen $90^\circ$: el triangle és rectangle al Sol i la distància Terra – Venus és la hipotenusa.'
+    figura:
+      tipo: geometria
+      puntos:
+        - { id: S, etiqueta: Sol, x: 0, y: 0, lado: so }
+        - { id: T, etiqueta: Terra, x: 15, y: 0, lado: se }
+        - { id: V, etiqueta: Venus, x: 0, y: 10.9, lado: n }
+      segmentos:
+        - { de: S, a: T, etiqueta: '15', lado: derecha }
+        - { de: S, a: V, etiqueta: '10,9', color: y }
+        - { de: V, a: T, etiqueta: 'd = ?', color: g }
+      angulos:
+        - { vertice: S, desde: T, hasta: V, recto: true }
+conceptos:
+  - 'Teorema del cosinus amb l’angle a $T$: $SV^2 = ST^2 + d^2 - 2\cdot ST\cdot d\cos\widehat{T}$ (equació de segon grau en $d$).'
+  - 'Cas ambigu: amb dos costats i un angle no comprès hi pot haver dos triangles.'
+  - 'Teorema de Pitàgores quan l’angle comprès és recte.'
+apartados:
+  - id: a
+    enunciado: 'Distància Terra – Venus quan l’angle Sol – Terra – Venus és de $20^\circ$. Dona les dues solucions possibles, en milions de km.'
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 'd_1'
+          etiqueta: Venus més a prop (V₁)
+          unidad: milions de km
+          valor: 44.78
+          tolerancia: 0.005
+          trampas:
+            - valor: 60.44
+              explicacion: 'Has posat el $20^\circ$ al Sol, entre els dos radis. L’angle Sol – **Terra** – Venus té el vèrtex a la Terra.'
+            - valor: 4.478
+              explicacion: 'Compte amb les unitats: $4{,}478\cdot 10^7\un{km}$ són $44{,}78$ milions de km.'
+        - simbolo: 'd_2'
+          etiqueta: Venus a l’altra banda (V₂)
+          unidad: milions de km
+          valor: 237.13
+          tolerancia: 0.005
+          trampas:
+            - valor: 23.713
+              explicacion: 'Compte amb les unitats: $23{,}71\cdot 10^7\un{km}$ són $237{,}1$ milions de km.'
+    pistas:
+      - 'Coneixes $ST$, $SV$ i l’angle a $T$, que no és l’angle comprès entre $ST$ i $SV$.'
+      - 'Escriu el teorema del cosinus per al costat oposat a $T$: $10{,}9^2 = 15^2 + d^2 - 2\cdot 15\cdot d\cos 20^\circ$. És una equació de segon grau en $d$.'
+    pasos:
+      - titulo: Teorema del cosinus amb l’angle a la Terra
+        desarrollo: '$$10{,}9^2 = 15^2 + d^2 - 2\cdot 15\cdot d\cdot\cos 20^\circ \;\Rightarrow\; d^2 - 28{,}191\,d + 106{,}19 = 0$$'
+        porque: 'El costat oposat a $T$ és $SV = 10{,}9$. Treballem en unitats de $10^7\un{km}$.'
+      - titulo: Resolem l’equació de segon grau
+        desarrollo: '$$d = \frac{28{,}191 \pm\sqrt{28{,}191^2 - 4\cdot 106{,}19}}{2} = \frac{28{,}191 \pm 19{,}234}{2} \;\Rightarrow\; d_1 \approx 4{,}478,\quad d_2 \approx 23{,}713$$'
+        porque: 'Les dues arrels són positives: hi ha dues posicions de Venus compatibles amb l’angle de $20^\circ$.'
+      - titulo: Tornem a les unitats
+        desarrollo: '$$d_1 \approx 4{,}478\cdot 10^7\un{km} \approx 44{,}8\ \text{milions de km},\qquad d_2 \approx 23{,}71\cdot 10^7\un{km} \approx 237{,}1\ \text{milions de km}$$'
+    resultado: 'Venus és a $d_1 \approx 4{,}48\cdot 10^7\un{km}$ (la posició del dibuix) o a $d_2 \approx 23{,}71\cdot 10^7\un{km}$ (a l’altra banda del Sol).'
+  - id: b
+    enunciado: 'Distància Terra – Venus quan l’angle Terra – Sol – Venus és de $90^\circ$, en milions de km.'
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 'd'
+          etiqueta: distància Terra – Venus
+          unidad: milions de km
+          valor: 185.42
+          tolerancia: 0.005
+          trampas:
+            - valor: 103.05
+              explicacion: 'Has restat els quadrats. Aquí $TV$ és la hipotenusa (oposada a l’angle recte): $d^2 = 15^2 + 10{,}9^2$.'
+            - valor: 18.542
+              explicacion: 'Compte amb les unitats: $18{,}54\cdot 10^7\un{km}$ són $185{,}4$ milions de km.'
+    pistas:
+      - 'L’angle recte és al Sol, entre els dos radis.'
+    pasos:
+      - titulo: Teorema de Pitàgores
+        desarrollo: '$$d = \sqrt{15^2 + 10{,}9^2} = \sqrt{343{,}81} \approx 18{,}54 \;\Rightarrow\; d \approx 18{,}54\cdot 10^7\un{km}$$'
+        porque: 'És el teorema del cosinus amb $\cos 90^\circ = 0$.'
+    resultado: 'La Terra i Venus són a $d \approx 18{,}54\cdot 10^7\un{km} \approx 185{,}4$ milions de km.'
+alternativas:
+  - titulo: 'Apartat a) amb el teorema del sinus'
+    desarrollo: |
+      $$\frac{10{,}9}{\sin 20^\circ} = \frac{15}{\sin\widehat{V}} \;\Rightarrow\; \sin\widehat{V} \approx 0{,}4707 \;\Rightarrow\; \widehat{V} \approx 28{,}08^\circ \ \text{o}\ \widehat{V} \approx 151{,}92^\circ$$
+      Llavors $\widehat{S} = 180^\circ - 20^\circ - \widehat{V}$ dona $131{,}92^\circ$ o $8{,}08^\circ$, i $d = \dfrac{10{,}9\,\sin\widehat{S}}{\sin 20^\circ}$ dona $23{,}71$ o $4{,}478$ (en $10^7\un{km}$). Són les mateixes dues solucions.
+errores:
+  - error: 'Posar l’angle de 20° al Sol'
+    explicacion: 'En «Sol – Terra – Venus» el vèrtex és la lletra del mig: la Terra. Si el poses al Sol, surt $d \approx 6{,}04\cdot 10^7\un{km}$, que no és cap de les solucions.'
+  - error: 'Quedar-se amb una sola solució sense justificar-ho'
+    explicacion: 'Amb dos costats i un angle no comprès hi pot haver dos triangles. Totes dues arrels són vàlides; el dibuix de l’enunciat correspon a la més petita.'
+  - error: 'Barrejar les unitats'
+    explicacion: 'Treballa en unitats de $10^7\un{km}$ i afegeix la potència al final, o passa-ho tot a milions de km. No barregis les dues coses.'

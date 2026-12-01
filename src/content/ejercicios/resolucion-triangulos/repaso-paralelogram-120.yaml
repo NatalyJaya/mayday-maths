@@ -1,0 +1,128 @@
+titulo: 'Problema 8: un paral·lelogram de 120 cm²'
+tema: resolucion-triangulos
+orden: 208
+procedencia: repaso
+fuente: repaso-examen-trigonometria
+referencia: Problema 8 [2 punts l’apartat b) i 1 els altres dos]
+coleccion: repaso-examen-trigonometria
+dificultad: examen
+habilidades: [geometria, calculo, multipaso]
+resumen: Angles suplementaris, àrea amb el sinus i la diagonal llarga amb el teorema del cosinus.
+enunciado: |
+  D’un paral·lelogram sabem que el costat més llarg mesura $20\un{cm}$, que la seva àrea és de $120\un{cm^2}$ i que l’angle més petit val $30^\circ$.
+
+  Determineu:
+
+  a) El valor de l’altre angle del paral·lelogram (el més gran).
+
+  b) La longitud del costat petit.
+
+  c) El que mesura la diagonal més llarga.
+figura:
+  tipo: geometria
+  puntos:
+    - { id: A, x: 0, y: 0, lado: so }
+    - { id: B, x: 20, y: 0, lado: se }
+    - { id: D, x: 10.392, y: 6, lado: no }
+    - { id: C, x: 30.392, y: 6, lado: ne }
+  segmentos:
+    - { de: A, a: B, etiqueta: '20 cm', lado: derecha }
+    - { de: A, a: D, etiqueta: 'b = ?', color: y }
+    - { de: D, a: C }
+    - { de: B, a: C }
+    - { de: A, a: C, etiqueta: 'diagonal llarga', color: g, discontinuo: true, lado: derecha }
+  angulos:
+    - { vertice: A, desde: B, hasta: D, etiqueta: '30°', radio: 40 }
+    - { vertice: B, desde: C, hasta: A, etiqueta: '?', radio: 18 }
+datos:
+  - { simbolo: 'a', valor: '20\un{cm}', significado: 'costat llarg' }
+  - { simbolo: 'S', valor: '120\un{cm^2}', significado: 'àrea' }
+  - { simbolo: '\alpha', valor: '30^\circ', significado: 'angle petit' }
+incognitas:
+  - 'a) L’angle gran.'
+  - 'b) El costat petit $b$.'
+  - 'c) La diagonal llarga.'
+interpretacion: |
+  - Dos angles consecutius d’un paral·lelogram són **suplementaris** (sumen $180^\circ$).
+  - L’àrea és base per altura, i l’altura sobre el costat de $20$ és $b\sin 30^\circ$. Per tant $S = 20\cdot b\cdot\sin 30^\circ$.
+  - Cada diagonal és el tercer costat d’un triangle amb els costats $20$ i $b$. La **llarga** és la oposada a l’angle **obtús** ($150^\circ$): teorema del cosinus.
+conceptos:
+  - 'Angles consecutius d’un paral·lelogram: $\alpha + \beta = 180^\circ$.'
+  - 'Àrea del paral·lelogram: $S = a\cdot b\cdot\sin\alpha$.'
+  - 'Teorema del cosinus: $d^2 = a^2 + b^2 - 2ab\cos\beta$.'
+apartados:
+  - id: a
+    enunciado: 'El valor de l’altre angle del paral·lelogram (el més gran).'
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\beta'
+          etiqueta: angle gran
+          unidad: '°'
+          valor: 150
+          tolerancia: 0.001
+          trampas:
+            - valor: 330
+              explicacion: 'Has restat de $360^\circ$. Dos angles consecutius sumen $180^\circ$ (els quatre junts sumen $360^\circ$).'
+    pistas:
+      - 'Dos angles consecutius d’un paral·lelogram sumen $180^\circ$.'
+    pasos:
+      - titulo: Angles suplementaris
+        desarrollo: '$$\beta = 180^\circ - 30^\circ = 150^\circ$$'
+        porque: 'Els costats oposats són paral·lels: els angles consecutius són conjugats interns.'
+    resultado: 'L’angle gran fa $150^\circ$.'
+  - id: b
+    enunciado: 'La longitud del costat petit.'
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 'b'
+          etiqueta: costat petit
+          unidad: cm
+          valor: 12
+          tolerancia: 0.005
+          trampas:
+            - valor: 6
+              explicacion: 'Això és l’altura $h = 120/20$. El costat inclinat és més llarg: $h = b\sin 30^\circ$, així que $b = 6/0{,}5 = 12$.'
+            - valor: 24
+              explicacion: 'Has fet servir la fórmula de l’àrea del triangle ($\frac12 ab\sin\alpha$). El paral·lelogram són dos triangles: $S = ab\sin\alpha$, sense el $\frac12$.'
+    pistas:
+      - 'L’altura sobre el costat de $20\un{cm}$ és $h = b\sin 30^\circ$.'
+      - '$120 = 20\cdot b\cdot\sin 30^\circ$.'
+    pasos:
+      - titulo: Altura
+        desarrollo: '$$S = 20\cdot h = 120 \;\Rightarrow\; h = 6\un{cm}$$'
+      - titulo: Costat petit
+        desarrollo: '$$\sin 30^\circ = \frac{h}{b} \;\Rightarrow\; b = \frac{6}{0{,}5} = 12\un{cm}$$'
+        porque: 'Al triangle rectangle que forma l’altura, $b$ és la hipotenusa i $h$ el catet oposat a $30^\circ$.'
+    resultado: 'El costat petit mesura $b = 12\un{cm}$ (i, efectivament, és més petit que $20$).'
+  - id: c
+    enunciado: 'El que mesura la diagonal més llarga.'
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 'D'
+          etiqueta: diagonal llarga
+          unidad: cm
+          valor: 30.98
+          tolerancia: 0.005
+          trampas:
+            - valor: 11.33
+              explicacion: 'Aquesta és la diagonal **curta**, oposada a l’angle de $30^\circ$. La llarga és oposada a l’angle obtús de $150^\circ$.'
+            - valor: 23.32
+              explicacion: 'Has fet Pitàgores, però l’angle no és recte. Fes servir el teorema del cosinus amb $150^\circ$.'
+    pistas:
+      - 'La diagonal llarga és oposada a l’angle de $150^\circ$ en el triangle de costats 20 i 12.'
+      - '$\cos 150^\circ = -\cos 30^\circ < 0$: el terme $-2ab\cos 150^\circ$ suma.'
+    pasos:
+      - titulo: Teorema del cosinus amb l’angle obtús
+        desarrollo: '$$D^2 = 20^2 + 12^2 - 2\cdot 20\cdot 12\cdot\cos 150^\circ = 544 + 480\cdot 0{,}8660 \approx 959{,}69 \;\Rightarrow\; D \approx 30{,}98\un{cm}$$'
+    resultado: 'La diagonal llarga mesura $D \approx 30{,}98\un{cm}$.'
+alternativas:
+  - titulo: 'Comprovació amb la llei del paral·lelogram'
+    desarrollo: 'La diagonal curta és $d = \sqrt{544 - 415{,}69} \approx 11{,}33\un{cm}$, i $d^2 + D^2 = 128{,}31 + 959{,}69 = 1088 = 2(20^2 + 12^2)$ ✔.'
+errores:
+  - error: 'Confondre l’altura amb el costat petit'
+    explicacion: '$120/20 = 6$ és l’altura, no el costat. El costat és inclinat: $b = h/\sin 30^\circ = 12$.'
+  - error: 'Calcular la diagonal curta'
+    explicacion: 'Amb l’angle de $30^\circ$ surt la curta ($\approx 11{,}33$). La llarga és la oposada a l’angle obtús.'

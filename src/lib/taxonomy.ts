@@ -78,10 +78,12 @@ export const SKILL_IDS = Object.keys(SKILLS) as [SkillId, ...SkillId[]];
 
 /**
  * Procedencia de los ejercicios. Los de clase llevan la etiqueta
- * «Ejercicio de clase» para que el alumno los reconozca de un vistazo.
+ * «Ejercicio de clase» y los del full de repàs de l’examen, «Repàs d’examen»,
+ * para que el alumno los reconozca de un vistazo.
  */
 export const ORIGINS = {
 	clase: { label: 'Exercici de classe', descripcion: 'Exercici treballat a classe (dels apunts de la llibreta).' },
+	repaso: { label: 'Repàs d’examen', descripcion: 'Problema del full de repàs per a l’examen que ha donat el professor.' },
 	original: { label: 'Pràctica addicional', descripcion: 'Exercici nou creat per a aquesta plataforma.' },
 	externo: { label: 'Font externa', descripcion: 'Adaptat d’un recurs amb llicència oberta.' },
 } as const;

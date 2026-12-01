@@ -117,6 +117,23 @@ export const expectedNumeric: Record<string, number[]> = {
 			PB = 1000 / s(20);
 		return [PA, PB, Math.sqrt(PA ** 2 + PB ** 2 - 2 * PA * PB * c(26))];
 	})(),
+	// Full de repàs d’examen
+	[`${tr}/repaso-jardins-tangents`]: (() => {
+		const A = solveSSS(22, 20, 18)!.A; // triángulo de los centros, ángulo en el jardín de 8 m
+		return [(A / 360) * Math.PI * 64, 16 + (A / 360) * 2 * Math.PI * 8];
+	})(),
+	[`${tr}/repaso-orbites-venus`]: (() => {
+		// Ángulo de 20° en la Tierra, opuesto al radio de Venus (10,9); en millones de km.
+		const [d1, d2] = solveSSA(10.9, 15, 20).map((x) => x.c * 10).sort((x, y) => x - y);
+		return [d1, d2, Math.hypot(15, 10.9) * 10];
+	})(),
+	[`${tr}/repaso-triangle-area-50`]: (() => {
+		const h = Math.sqrt(100 / (1 + Math.sqrt(3))),
+			AD = h / t(45),
+			BD = h / t(30);
+		return [h, AD, BD, AD + BD, h / s(30), h / s(45)];
+	})(),
+	[`${tr}/repaso-paralelogram-120`]: [180 - 30, 120 / (20 * s(30)), solveSAS(20, 120 / (20 * s(30)), 150).a],
 };
 
 type Eq = { f: (x: number) => number; desde?: number; hasta?: number };

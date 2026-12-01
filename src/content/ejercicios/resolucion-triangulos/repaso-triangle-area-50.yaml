@@ -1,0 +1,120 @@
+titulo: 'Problema 7: un triangle amb l’àrea coneguda'
+tema: resolucion-triangulos
+orden: 207
+procedencia: repaso
+fuente: repaso-examen-trigonometria
+referencia: Problema 7 [4 punts]
+coleccion: repaso-examen-trigonometria
+dificultad: examen
+habilidades: [planteamiento, geometria, calculo, multipaso]
+resumen: L’altura parteix el triangle en dos triangles rectangles. Tot s’expressa en funció de h i l’àrea dona h.
+enunciado: |
+  L’àrea del triangle de vèrtexs $A$, $B$ i $C$ és de $50\un{m^2}$. L’angle en $A$ d’aquest triangle és de $45^\circ$ i l’angle en $B$ és de $30^\circ$. Sigui $D$ el peu de l’altura des del vèrtex $C$, és a dir, el punt del segment $AB$ tal que $CD$ és perpendicular a $AB$.
+
+  Calculeu la longitud dels segments $CD$, $AD$, $BD$, $AB$, $BC$ i $AC$.
+figura:
+  tipo: geometria
+  puntos:
+    - { id: A, x: 0, y: 0, lado: so }
+    - { id: B, x: 16.529, y: 0, lado: se }
+    - { id: C, x: 6.05, y: 6.05, lado: n }
+    - { id: D, x: 6.05, y: 0, lado: s }
+  segmentos:
+    - { de: A, a: D, etiqueta: 'AD', color: x, lado: derecha }
+    - { de: D, a: B, etiqueta: 'BD', color: x, lado: derecha }
+    - { de: A, a: C, etiqueta: 'AC' }
+    - { de: C, a: B, etiqueta: 'BC' }
+    - { de: C, a: D, etiqueta: 'h', color: y, discontinuo: true }
+  angulos:
+    - { vertice: A, desde: B, hasta: C, etiqueta: '45°', radio: 30 }
+    - { vertice: B, desde: C, hasta: A, etiqueta: '30°', radio: 36 }
+    - { vertice: D, desde: B, hasta: C, recto: true }
+datos:
+  - { simbolo: 'S', valor: '50\un{m^2}', significado: 'àrea del triangle' }
+  - { simbolo: '\widehat{A}', valor: '45^\circ', significado: 'angle en A' }
+  - { simbolo: '\widehat{B}', valor: '30^\circ', significado: 'angle en B' }
+incognitas:
+  - '$CD$, $AD$, $BD$, $AB$, $BC$ i $AC$.'
+interpretacion: |
+  No coneixem cap costat, només l’àrea. La idea és posar **tots els segments en funció de l’altura** $h = CD$ fent servir els dos triangles rectangles $ADC$ i $BDC$, i després imposar que l’àrea sigui $50$.
+
+  - Al triangle $ADC$ (rectangle a $D$, angle de $45^\circ$ a $A$): $\tan 45^\circ = \dfrac{h}{AD}$.
+  - Al triangle $BDC$ (rectangle a $D$, angle de $30^\circ$ a $B$): $\tan 30^\circ = \dfrac{h}{BD}$.
+  - L’àrea és $\dfrac{AB\cdot h}{2}$, amb $AB = AD + BD$.
+conceptos:
+  - '$\tan\alpha = \dfrac{\text{oposat}}{\text{contigu}}$, $\sin\alpha = \dfrac{\text{oposat}}{\text{hipotenusa}}$.'
+  - 'Àrea del triangle: $\dfrac{\text{base}\cdot\text{altura}}{2}$.'
+  - 'Valors exactes: $\tan 45^\circ = 1$, $\tan 30^\circ = \dfrac{\sqrt3}{3}$, $\sin 45^\circ = \dfrac{\sqrt2}{2}$, $\sin 30^\circ = \dfrac12$.'
+apartados:
+  - id: a
+    enunciado: 'Calcula l’altura $CD$ i els segments $AD$, $BD$ i $AB$.'
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 'CD'
+          etiqueta: altura
+          unidad: m
+          valor: 6.05
+          tolerancia: 0.005
+          trampas:
+            - valor: 4.278
+              explicacion: 'Has oblidat el $\frac12$ de l’àrea: $\frac{AB\cdot h}{2} = 50$, és a dir, $h^2(1+\sqrt3) = 100$.'
+            - valor: 36.60
+              explicacion: 'Això és $h^2$. Et falta l’arrel quadrada.'
+        - { simbolo: 'AD', etiqueta: segment AD, unidad: m, valor: 6.05, tolerancia: 0.005 }
+        - simbolo: 'BD'
+          etiqueta: segment BD
+          unidad: m
+          valor: 10.479
+          tolerancia: 0.005
+          trampas:
+            - valor: 3.493
+              explicacion: 'Has fet $BD = h\cdot\tan 30^\circ$. Però $\tan 30^\circ = \frac{h}{BD}$, així que $BD = \frac{h}{\tan 30^\circ} = h\sqrt3$.'
+        - { simbolo: 'AB', etiqueta: costat AB, unidad: m, valor: 16.529, tolerancia: 0.005 }
+    pistas:
+      - 'Escriu $AD$ i $BD$ en funció de $h$ amb la tangent.'
+      - '$AD = h$ i $BD = h\sqrt3$, així que $AB = h(1 + \sqrt3)$. Ara imposa $\frac{AB\cdot h}{2} = 50$.'
+    pasos:
+      - titulo: AD i BD en funció de h
+        desarrollo: '$$\tan 45^\circ = \frac{h}{AD} \Rightarrow AD = h,\qquad \tan 30^\circ = \frac{h}{BD} \Rightarrow BD = \frac{h}{\tan 30^\circ} = h\sqrt3$$'
+        porque: 'En tots dos triangles rectangles, $h$ és el catet oposat a l’angle conegut i $AD$, $BD$ són els catets contigus.'
+      - titulo: L’àrea dona h
+        desarrollo: '$$\frac{AB\cdot h}{2} = \frac{h(1+\sqrt3)\cdot h}{2} = 50 \;\Rightarrow\; h^2 = \frac{100}{1+\sqrt3} \approx 36{,}60 \;\Rightarrow\; h \approx 6{,}05\un{m}$$'
+      - titulo: Els segments de la base
+        desarrollo: '$$CD = AD \approx 6{,}05\un{m},\qquad BD = 6{,}05\sqrt3 \approx 10{,}48\un{m},\qquad AB = AD + BD \approx 16{,}53\un{m}$$'
+    resultado: '$CD = AD \approx 6{,}05\un{m}$, $BD \approx 10{,}48\un{m}$ i $AB \approx 16{,}53\un{m}$.'
+  - id: b
+    enunciado: 'Calcula els costats $BC$ i $AC$.'
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 'BC'
+          etiqueta: costat BC
+          unidad: m
+          valor: 12.1
+          tolerancia: 0.005
+          trampas:
+            - valor: 6.986
+              explicacion: 'Has fet servir el cosinus de $30^\circ$ amb $h$. Però $h$ és el catet **oposat** a l’angle de $30^\circ$: $\sin 30^\circ = \frac{h}{BC}$.'
+        - simbolo: 'AC'
+          etiqueta: costat AC
+          unidad: m
+          valor: 8.556
+          tolerancia: 0.005
+    pistas:
+      - '$BC$ i $AC$ són les hipotenuses dels dos triangles rectangles.'
+    pasos:
+      - titulo: Costat BC
+        desarrollo: '$$\sin 30^\circ = \frac{h}{BC} \;\Rightarrow\; BC = \frac{h}{1/2} = 2h \approx 12{,}10\un{m}$$'
+      - titulo: Costat AC
+        desarrollo: '$$\sin 45^\circ = \frac{h}{AC} \;\Rightarrow\; AC = \frac{h}{\sqrt2/2} = h\sqrt2 \approx 8{,}56\un{m}$$'
+        porque: 'També per Pitàgores: $AC = \sqrt{AD^2 + h^2} = \sqrt{2h^2}$.'
+    resultado: '$BC \approx 12{,}10\un{m}$ i $AC \approx 8{,}56\un{m}$.'
+alternativas:
+  - titulo: 'Comprovació amb la fórmula de l’àrea amb el sinus'
+    desarrollo: '$$S = \tfrac12\cdot AB\cdot AC\cdot\sin 45^\circ = \tfrac12\cdot 16{,}53\cdot 8{,}56\cdot 0{,}7071 \approx 50\un{m^2}$$ ✔ I l’angle $\widehat{C} = 105^\circ$ verifica el teorema del sinus: $\dfrac{AB}{\sin 105^\circ} = \dfrac{BC}{\sin 45^\circ} \approx 17{,}11$.'
+errores:
+  - error: 'Escriure BD = h · tan 30°'
+    explicacion: 'La tangent és oposat entre contigu: $\tan 30^\circ = \frac{h}{BD}$, per tant cal dividir, $BD = \frac{h}{\tan 30^\circ}$.'
+  - error: 'Oblidar el 1/2 de l’àrea'
+    explicacion: 'L’àrea del triangle és la meitat de base per altura. Sense el $\frac12$ surt $h \approx 4{,}28\un{m}$.'

@@ -59,11 +59,13 @@ export async function getExercises(topicId: string, rol?: 'ejemplo' | 'practica'
 		.filter((e) => e.data.tema === topicId && (!rol || e.data.rol === rol))
 		.sort((a, b) => {
 			// Primero los ejercicios de clase, en el orden de los apuntes; después,
+			// los del full de repàs del examen, en el orden del full; y por último
 			// la práctica adicional de menos a más difícil.
-			const ca = a.data.procedencia === 'clase' ? 0 : 1,
-				cb = b.data.procedencia === 'clase' ? 0 : 1;
+			const rank = (p: string) => (p === 'clase' ? 0 : p === 'repaso' ? 1 : 2);
+			const ca = rank(a.data.procedencia),
+				cb = rank(b.data.procedencia);
 			if (ca !== cb) return ca - cb;
-			if (ca === 0) return a.data.orden - b.data.orden;
+			if (ca < 2) return a.data.orden - b.data.orden;
 			return DIFFICULTIES[a.data.dificultad].nivel - DIFFICULTIES[b.data.dificultad].nivel || a.data.orden - b.data.orden;
 		});
 }

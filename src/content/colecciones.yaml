@@ -33,3 +33,12 @@
   descripcion: Angles de depressió i teorema del cosinus per trobar la distància entre dos punts vistos des de dalt.
   fuente: apuntes-trigonometria-2
   principales: [clase-problema-31]
+
+- id: repaso-examen-trigonometria
+  tipo: repaso
+  titulo: 'Full de repàs d’examen: problemes de triangles i circumferències'
+  corto: Full de repàs (P1, P3, P7, P8)
+  tema: resolucion-triangulos
+  descripcion: Els problemes 1, 3, 7 i 8 del full de repàs per a l’examen. Jardins tangents, les òrbites de la Terra i Venus, un triangle amb l’àrea coneguda i un paral·lelogram.
+  fuente: repaso-examen-trigonometria
+  principales: [repaso-jardins-tangents, repaso-orbites-venus, repaso-triangle-area-50, repaso-paralelogram-120]

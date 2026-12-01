@@ -1,0 +1,128 @@
+titulo: 'Problema 1: tres jardins circulars tangents'
+tema: resolucion-triangulos
+orden: 201
+procedencia: repaso
+fuente: repaso-examen-trigonometria
+referencia: Problema 1 [4 punts]
+coleccion: repaso-examen-trigonometria
+dificultad: examen
+habilidades: [planteamiento, geometria, metodo, multipaso]
+resumen: Els centres formen un triangle de costats 18, 20 i 22. El teorema del cosinus dona l’angle del sector.
+enunciado: |
+  La figura ens mostra tres jardins circulars mútuament tangents. Els radis d’aquests jardins són respectivament de $8$, de $10$ i de $12$ metres. La zona del jardí més petit que està ombrejada en el dibuix (sector circular delimitat pels dos radis pels punts de tangència amb els altres dos jardins i l’arc de circumferència corresponent) es vol sembrar d’una gespa especial i es vol envoltar completament amb una petita tanca metàl·lica.
+
+  Quina superfície té? Quina longitud de tanca farà falta?
+figura:
+  tipo: geometria
+  titulo: 'Triangle dels centres (A: jardí de 8 m, B: de 10 m, C: de 12 m). T₁ i T₂ són els punts de tangència.'
+  puntos:
+    - { id: A, x: 0, y: 0, lado: so }
+    - { id: B, x: 18, y: 0, lado: se }
+    - { id: C, x: 6.667, y: 18.856, lado: n }
+    - { id: T1, etiqueta: 'T₁', x: 8, y: 0, lado: s }
+    - { id: T2, etiqueta: 'T₂', x: 2.667, y: 7.542, lado: o }
+  segmentos:
+    - { de: A, a: T1, etiqueta: '8', color: g, lado: derecha }
+    - { de: T1, a: B, etiqueta: '10', lado: derecha }
+    - { de: A, a: T2, etiqueta: '8', color: g }
+    - { de: T2, a: C, etiqueta: '12' }
+    - { de: B, a: C, etiqueta: '10 + 12 = 22', discontinuo: true, lado: derecha }
+  angulos:
+    - { vertice: A, desde: T1, hasta: T2, etiqueta: 'α = ?', color: g, radio: 30 }
+datos:
+  - { simbolo: 'r_A', valor: '8\un{m}', significado: 'radi del jardí petit (el del sector)' }
+  - { simbolo: 'r_B', valor: '10\un{m}', significado: 'radi del jardí mitjà' }
+  - { simbolo: 'r_C', valor: '12\un{m}', significado: 'radi del jardí gran' }
+incognitas:
+  - 'L’àrea del sector ombrejat.'
+  - 'La longitud de la tanca: el perímetre del sector (dos radis i l’arc).'
+interpretacion: |
+  La clau és veure el **triangle dels centres**. Quan dues circumferències són tangents exteriors, el punt de tangència és sobre la recta que uneix els centres, i la distància entre els centres és la **suma dels radis**:
+
+  - $AB = 8 + 10 = 18\un{m}$, $AC = 8 + 12 = 20\un{m}$, $BC = 10 + 12 = 22\un{m}$.
+
+  Els dos radis del sector van del centre $A$ als punts de tangència, és a dir, estan **sobre** els costats $AB$ i $AC$. Per tant, l’angle del sector és l’angle $\widehat{A}$ del triangle dels centres. Coneixem els tres costats (cas CCC): **teorema del cosinus**.
+
+  La tanca envolta *completament* el sector: dos radis de $8\un{m}$ **i** l’arc.
+visual:
+  - titulo: 'De tres circumferències a un triangle'
+    texto: 'Uneix els tres centres. Cada costat passa pel punt de tangència i mesura la suma dels dos radis. L’angle a $A$ és l’angle del sector ombrejat.'
+    figura:
+      tipo: triangulo
+      a: 22
+      b: 20
+      c: 18
+      etiquetas: { a: '22', b: '20', c: '18', A: 'α = ?' }
+      colores: { a: g }
+conceptos:
+  - 'Circumferències tangents exteriors: distància entre centres = suma dels radis.'
+  - 'Teorema del cosinus (CCC): $\cos\alpha = \dfrac{b^2 + c^2 - a^2}{2bc}$.'
+  - 'Sector d’angle $\alpha$: àrea $= \dfrac{\alpha}{360^\circ}\,\pi r^2$, arc $= \dfrac{\alpha}{360^\circ}\,2\pi r$ (o $r\alpha$ amb $\alpha$ en radiants).'
+apartados:
+  - id: a
+    enunciado: 'Quina superfície té la zona ombrejada?'
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 'S'
+          etiqueta: àrea del sector
+          unidad: m²
+          valor: 39.39
+          tolerancia: 0.005
+          trampas:
+            - valor: 70.53
+              explicacion: 'Això és l’angle del sector, en graus. Ara cal fer la proporció amb l’àrea del cercle: $\frac{\alpha}{360^\circ}\pi\cdot 8^2$.'
+            - valor: 2256.92
+              tolerancia: 0.01
+              explicacion: 'Has fet $\frac12 r^2\alpha$ amb $\alpha$ en graus. Aquesta fórmula només val en radiants; en graus, fes $\frac{\alpha}{360^\circ}\pi r^2$.'
+            - valor: 32.95
+              explicacion: 'Has fet servir l’angle a $B$ ($\approx 59^\circ$). El sector ombrejat és al jardí petit, i el seu angle és el del centre $A$, oposat al costat de 22.'
+    pistas:
+      - 'Uneix els tres centres: cada costat mesura la suma de dos radis.'
+      - 'L’angle del sector és l’angle del triangle al centre del jardí petit. És oposat al costat $BC = 22$.'
+    pasos:
+      - titulo: Triangle dels centres
+        desarrollo: '$$AB = 8 + 10 = 18,\qquad AC = 8 + 12 = 20,\qquad BC = 10 + 12 = 22\ (\text{m})$$'
+        porque: 'En circumferències tangents exteriors, el punt de tangència és sobre el segment que uneix els centres.'
+      - titulo: Angle del sector (teorema del cosinus)
+        desarrollo: '$$\cos\alpha = \frac{18^2 + 20^2 - 22^2}{2\cdot 18\cdot 20} = \frac{240}{720} = \frac13 \;\Rightarrow\; \alpha \approx 70{,}53^\circ$$'
+        porque: 'Coneixem els tres costats. L’angle a $A$ és oposat al costat de 22.'
+      - titulo: Àrea del sector
+        desarrollo: '$$S = \frac{70{,}53^\circ}{360^\circ}\cdot\pi\cdot 8^2 \approx 0{,}1959\cdot 201{,}06 \approx 39{,}39\un{m^2}$$'
+    resultado: 'La zona ombrejada fa $S \approx 39{,}39\un{m^2}$.'
+  - id: b
+    enunciado: 'Quina longitud de tanca farà falta per envoltar-la completament?'
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 'L'
+          etiqueta: longitud de la tanca
+          unidad: m
+          valor: 25.85
+          tolerancia: 0.005
+          trampas:
+            - valor: 9.85
+              explicacion: 'Això és només l’arc. La tanca envolta tot el sector: també calen els dos radis de $8\un{m}$.'
+            - valor: 17.85
+              explicacion: 'Has sumat només un radi. El sector té dos radis: $L = 8 + 8 + \text{arc}$.'
+            - valor: 580.23
+              tolerancia: 0.01
+              explicacion: 'Has fet $r\alpha$ amb $\alpha$ en graus. En graus, l’arc és $\frac{\alpha}{360^\circ}\cdot 2\pi r$.'
+    pistas:
+      - 'El perímetre d’un sector són dos radis més l’arc.'
+      - 'Arc $= \dfrac{70{,}53^\circ}{360^\circ}\cdot 2\pi\cdot 8$.'
+    pasos:
+      - titulo: Longitud de l’arc
+        desarrollo: '$$\ell = \frac{70{,}53^\circ}{360^\circ}\cdot 2\pi\cdot 8 \approx 9{,}85\un{m}$$'
+        porque: 'En radiants és el mateix: $\alpha \approx 1{,}231\ \text{rad}$ i $\ell = r\alpha = 8\cdot 1{,}231 \approx 9{,}85\un{m}$.'
+      - titulo: Perímetre del sector
+        desarrollo: '$$L = 8 + 8 + 9{,}85 \approx 25{,}85\un{m}$$'
+    resultado: 'Calen $L \approx 25{,}85\un{m}$ de tanca.'
+errores:
+  - error: 'Pensar que la distància entre centres és la diferència dels radis'
+    explicacion: 'Els jardins són tangents per fora (no l’un dins de l’altre): la distància és la suma, $r_1 + r_2$.'
+  - error: 'Fer servir l’angle d’un altre vèrtex'
+    explicacion: 'Els radis del sector surten del centre del jardí petit. L’angle és el de $A$, oposat al costat més llarg (22): $\approx 70{,}53^\circ$, no $59^\circ$ ni $50{,}5^\circ$.'
+  - error: 'Tancar només l’arc'
+    explicacion: '«Envoltar completament» vol dir tot el contorn del sector: arc i dos radis.'
+laboratorio: { a: 22, b: 20, c: 18 }

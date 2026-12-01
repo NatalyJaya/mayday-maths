@@ -20,7 +20,8 @@ const exercises = await getExercises(topic.id, 'practica');
 // Dos categorías bien separadas: los ejercicios de clase (en el orden de los
 // apuntes, agrupados por colección) y la práctica adicional (por dificultad).
 const classEx = exercises.filter((e) => e.data.procedencia === 'clase').sort((a, b) => a.data.orden - b.data.orden);
-const extraEx = exercises.filter((e) => e.data.procedencia !== 'clase');
+const repasoEx = exercises.filter((e) => e.data.procedencia === 'repaso').sort((a, b) => a.data.orden - b.data.orden);
+const extraEx = exercises.filter((e) => e.data.procedencia !== 'clase' && e.data.procedencia !== 'repaso');
 const groups = DIFFICULTY_IDS.map((d) => ({ id: d, ...DIFFICULTIES[d], items: extraEx.filter((e) => e.data.dificultad === d) })).filter(
 	(g) => g.items.length,
 );
@@ -50,7 +51,7 @@ const classGroups = [
 		<p class="eyebrow">Etapa 6 de 6 · {stage.titulo}</p>
 		<h1>Practica pel teu compte</h1>
 		<p class="lead">
-			{classEx.length > 0 && <><strong>{classEx.length}</strong> exercicis de classe i </>}<strong>{extraEx.length}</strong> de pràctica addicional,
+			{classEx.length > 0 && <><strong>{classEx.length}</strong> exercicis de classe, </>}{repasoEx.length > 0 && <><strong>{repasoEx.length}</strong> del full de repàs d’examen i </>}<strong>{extraEx.length}</strong> de pràctica addicional,
 			ordenats de menys a més difícil. Intenta-ho primer a la llibreta; si t’encalles, demana una pista, i quan vulguis,
 			compara la teva resolució amb l’explicada pas a pas.
 		</p>
@@ -67,13 +68,15 @@ const classGroups = [
 			<section class="container cols" aria-label="Col·leccions de classe i exàmens">
 				{cols.map((c) => (
 					<a class="col-card" href={collectionUrl(topic, c.id)}>
-						<Icon name={c.data.tipo === 'examen' ? 'clock' : 'layers'} size={22} />
+						<Icon name={c.data.tipo === 'examen' ? 'clock' : c.data.tipo === 'repaso' ? 'target' : 'layers'} size={22} />
 						<span>
-							<span class="col-k">{c.data.tipo === 'examen' ? 'Examen de pràctica' : 'Exercicis de classe'}</span>
+							<span class="col-k">{c.data.tipo === 'examen' ? 'Examen de pràctica' : c.data.tipo === 'repaso' ? 'Repàs d’examen' : 'Exercicis de classe'}</span>
 							<strong>{c.data.titulo}</strong>
 							<span class="col-d">
 								{c.data.tipo === 'examen'
 									? `${c.n} exercicis de nivell d’examen${c.data.minutos ? `, ${c.data.minutos} min` : ''}`
+									: c.data.tipo === 'repaso'
+									? `${c.n} problemes del full de repàs, en l’ordre del full`
 									: `${c.n} ${c.n === 1 ? 'exercici de classe' : 'exercicis de classe'}, en l’ordre dels teus apunts`}
 							</span>
 						</span>
@@ -154,6 +157,40 @@ const classGroups = [
 							</ul>
 						</section>
 					))}
+				</section>
+			)
+		}
+
+		{
+			repasoEx.length > 0 && (
+				<section class="kind kind-repaso" aria-labelledby="h-repaso">
+					<header class="kind-head">
+						<span class="tag o-repaso"><Icon name="target" size={13} /> Repàs d’examen</span>
+						<h2 id="h-repaso">Full de repàs d’examen</h2>
+						<p class="muted">Els problemes del full que ha donat el professor per preparar l’examen, amb l’enunciat original i en el mateix ordre. Cadascun té pistes, correcció i la solució explicada.</p>
+					</header>
+					<section class="group" data-group="repaso">
+						<ul class="grid">
+							{repasoEx.map((e) => (
+								<li
+									class="ex-item"
+									data-diff={e.data.dificultad}
+									data-origin={e.data.procedencia}
+									data-skills={e.data.habilidades.join(' ')}
+									data-col={e.data.coleccion ?? ''}
+								>
+									<a class="ex-card is-repaso" href={exerciseUrl(topic, e)} data-solved-id={e.id}>
+										<span class="solved-mark" aria-hidden="true">
+											<Icon name="check" size={14} /> Resolt
+										</span>
+										<h3>{e.data.titulo}</h3>
+										<p>{e.data.resumen}</p>
+										<ExerciseMeta ex={e.data} compact />
+									</a>
+								</li>
+							))}
+						</ul>
+					</section>
 				</section>
 			)
 		}
@@ -302,6 +339,22 @@ const classGroups = [
 		letter-spacing: 0.06em;
 		font-size: 0.74rem;
 		font-weight: 750;
+	}
+	.kind-repaso {
+		border: 2px solid color-mix(in srgb, var(--q-x-text) 45%, var(--line));
+		background: color-mix(in srgb, var(--q-x-soft) 40%, var(--surface));
+	}
+	.kind .tag.o-repaso {
+		background: var(--q-x-soft);
+		color: var(--q-x-text);
+		border-color: var(--q-x-text);
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		font-size: 0.74rem;
+		font-weight: 750;
+	}
+	.ex-card.is-repaso {
+		border-left: 4px solid var(--q-x-text);
 	}
 	.kind .tag.o-original {
 		background: var(--accent-soft);

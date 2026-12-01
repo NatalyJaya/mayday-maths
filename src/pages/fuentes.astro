@@ -11,7 +11,7 @@ const exercises = await getCollection('ejercicios');
 const counts = Object.fromEntries(Object.keys(ORIGINS).map((k) => [k, exercises.filter((e) => e.data.procedencia === k).length]));
 
 const groups = [
-	{ tipo: 'clase', id: 'clase', title: 'Apunts de classe', intro: 'La font principal: els apunts i els exercicis treballats a classe. Tots porten l’etiqueta «Exercici de classe».' },
+	{ tipo: 'clase', id: 'clase', title: 'Apunts de classe', intro: 'La font principal: els apunts i els exercicis treballats a classe. Porten l’etiqueta «Exercici de classe» o, els del full de repàs, «Repàs d’examen».' },
 	{ tipo: 'externo', id: 'externos', title: 'Recursos amb llicència oberta', intro: 'Material del qual s’ha adaptat contingut, respectant-ne la llicència i citant-ne l’autoria.' },
 	{ tipo: 'referencia', id: 'referencias', title: 'Referències de tipus de problema', intro: 'Col·leccions consultades per identificar els problemes que més es repeteixen i el seu nivell. No es reprodueix cap enunciat: s’utilitzen com a inspiració per crear exercicis originals.' },
 	{ tipo: 'curriculo', id: 'curriculo', title: 'Currículum', intro: 'Normativa utilitzada per organitzar el temari.' },
@@ -34,7 +34,7 @@ const uses = Object.fromEntries(await Promise.all(sources.map(async (s) => [s.id
 		<Breadcrumbs items={[{ label: 'Fonts i llicències' }]} />
 		<h1>Fonts i llicències</h1>
 		<p class="lead">
-			Cada exercici indica la seva procedència. N’hi ha tres tipus i es distingeixen amb una etiqueta de color a tot el web.
+			Cada exercici indica la seva procedència. N’hi ha quatre tipus i es distingeixen amb una etiqueta de color a tot el web.
 		</p>
 		<ul class="origins">
 			{
@@ -139,6 +139,15 @@ const uses = Object.fromEntries(await Promise.all(sources.map(async (s) => [s.id
 		text-transform: uppercase;
 		letter-spacing: 0.06em;
 		font-size: 0.74rem;
+	}
+	.o-repaso {
+		background: var(--q-x-soft);
+		color: var(--q-x-text);
+		border-color: var(--q-x-text);
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		font-size: 0.74rem;
+		font-weight: 750;
 	}
 	.o-original {
 		background: var(--accent-soft);
